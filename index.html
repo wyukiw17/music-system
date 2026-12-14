@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>曲管理システム</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>曲管理システム</h1>
+
+    <input type="text" id="songInput" placeholder="曲名を入力">
+    <button onclick="addSong()">追加</button>
+
+    <h2>曲一覧</h2>
+    <ul id="songList"></ul>
+
+    <h2>ランダム選曲</h2>
+    <button onclick="randomSong()">選曲</button>
+    <p id="result"></p>
+    <audio id="player" controls>
+    </audio>
+    <h2>履歴</h2>
+    <button onclick="clearHistory()">
+        履歴をクリア
+    </button>
+    <ul id="historyList"></ul>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
