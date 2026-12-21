@@ -67,11 +67,10 @@ function randomSong() {
     const player =
         document.getElementById("player");
 
-    player.src = "music/sound1.mp3";
-    player.src = "music/sound2.mp3";
-    player.src = "music/sound3.mp3";
-    player.src = "music/sound4.mp3";
-    player.play();
+    player.src = `music/sound${randomIndex + 1}.mp3`;
+    player.play().catch(error => {
+        console.log("再生エラー:", error);
+    });
 
     history.unshift(selectedSong);
 
@@ -109,3 +108,34 @@ function clearHistory() {
 
 displaySongs();
 displayHistory();
+
+// 人感センサーが反応したときの処理
+function sensorDetected() {
+    document.getElementById("sensorStatus").textContent =
+        "人を検知しました！";
+
+    randomSong();
+}
+
+let lastMotionCount = null;
+
+async function checkSensor() {
+    try {
+        const res = await fetch("/motion");
+        if (!res.ok) return;
+
+        const data = await res.json();
+
+        if (lastMotionCount !== null &&
+            data.count > lastMotionCount) {
+            sensorDetected();
+        }
+
+        lastMotionCount = data.count;
+    } catch (error) {
+        console.log("通信エラー");
+    }
+}
+
+setInterval(checkSensor, 1000);
+checkSensor();
