@@ -18,12 +18,19 @@
     <h2>ランダム選曲</h2>
     <button onclick="randomSong()">選曲</button>
     <p id="result"></p>
+
+    <h2>人感センサー連携</h2>
+    <p id="sensorStatus">センサー待機中</p>
+    <button onclick="sensorDetected()">検知テスト</button>
+
     <audio id="player" controls>
     </audio>
+
     <h2>履歴</h2>
     <button onclick="clearHistory()">
         履歴をクリア
     </button>
+    
     <ul id="historyList"></ul>
 
     <script src="script.js"></script>
